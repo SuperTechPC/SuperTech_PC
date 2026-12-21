@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperTech PC | Reparación, Armado a Medida e Insumos</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Orbitron (Tech/Gamer), Inter (Lectura) y JetBrains Mono (Código/BIOS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6.4.0 para iconos de hardware y UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#06080f',
+                            card: '#0d121f',
+                            border: '#1e293b',
+                            cyan: '#00f3ff',
+                            purple: '#9d00ff',
+                            green: '#00ff66',
+                            pink: '#ff0055'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y scrollbar personalizada */
+        body {
+            background-color: #06080f;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #06080f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00f3ff, #9d00ff);
+            border-radius: 4px;
+        }
+
+        /* Borde RGB animado estilo componente gamer */
+        .rgb-border-box {
+            position: relative;
+            background: #0d121f;
+            border-radius: 1rem;
+            z-index: 1;
+        }
+        .rgb-border-box::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 1.1rem;
+            background: linear-gradient(45deg, #00f3ff, #9d00ff, #00ff66, #ff0055, #00f3ff);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: rgbFlow 6s linear infinite;
+            opacity: 0.75;
+            transition: opacity 0.3s ease;
+        }
+        .rgb-border-box:hover::before {
+            opacity: 1;
+            filter: blur(2px);
+        }
+
+        @keyframes rgbFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efecto Glitch en texto */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #06080f;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff0055;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #00f3ff;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(15px, 9999px, 44px, 0); }
+            20% { clip: rect(62px, 9999px, 78px, 0); }
+            40% { clip: rect(10px, 9999px, 95px, 0); }
+            60% { clip: rect(82px, 9999px, 12px, 0); }
+            80% { clip: rect(34px, 9999px, 56px, 0); }
+            100% { clip: rect(71px, 9999px, 29px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            25% { clip: rect(12px, 9999px, 35px, 0); }
+            50% { clip: rect(88px, 9999px, 14px, 0); }
+            75% { clip: rect(41px, 9999px, 68px, 0); }
+            100% { clip: rect(19px, 9999px, 82px, 0); }
+        }
+
+        /* Grid sutil estilo plano técnico / placa madre */
+        .pcb-grid-overlay {
+            background-image: 
+                linear-gradient(to right, rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(13, 18, 31, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 243, 255, 0.15);
+        }
+
+        /* Efecto Scanline sutil para pantalla BIOS */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.25) 50%,
+                rgba(0,0,0,0.25)
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyber-cyan selection:text-cyber-bg">
+
+    <!-- 1. PANTALLA DE ARRANQUE BIOS / POST -->
+    <div id="bios-screen" class="fixed inset-0 z-[100] bg-[#04060b] font-mono text-xs sm:text-sm p-6 sm:p-10 flex flex-col justify-between transition-opacity duration-500 scanlines">
+        <div>
+            <div class="flex items-center justify-between border-b border-cyber-cyan/30 pb-3 mb-4">
+                <span class="text-cyber-cyan font-bold">SUPERTECH BIOS v4.20.26 - UEFI HARDWARE INITIALIZATION</span>
+                <span class="text-cyber-green">ENERGY STAR ALLIANCE</span>
+            </div>
+            <div id="bios-logs" class="space-y-1.5 text-slate-300"></div>
+        </div>
+        <div class="flex items-center justify-between border-t border-slate-800 pt-3 text-slate-400">
+            <span>Press <span class="text-white font-bold">DEL</span> to enter SETUP, <span class="text-white font-bold">F12</span> for Boot Menu</span>
+            <button type="button" onclick="skipBios()" class="text-cyber-cyan hover:underline cursor-pointer">[ SALTAR POST &gt;&gt; ]</button>
+        </div>
+    </div>
+
+    <!-- 2. FONDO INTERACTIVO CANVAS DE CIRCUITOS PCB Y PULSOS DE DATOS -->
+    <canvas id="pcb-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <div class="fixed inset-0 pcb-grid-overlay pointer-events-none z-0"></div>
+
+    <!-- 3. BARRA DE NAVEGACIÓN FIJA CON PROGRESO DE SISTEMA -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-cyber-cyan/20">
+        <div class="w-full h-1 bg-slate-900 overflow-hidden">
+            <div id="scroll-progress" class="h-full bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-green w-0 transition-all duration-150"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyber-cyan to-cyber-purple p-[2px] shadow-[0_0_15px_rgba(0,243,255,0.4)] group-hover:shadow-[0_0_25px_rgba(157,0,255,0.7)] transition-all">
+                        <div class="w-full h-full bg-cyber-bg rounded-[6px] flex items-center justify-center">
+                            <i class="fa-solid fa-microchip text-cyber-cyan text-lg group-hover:rotate-90 transition-transform duration-500"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-xl sm:text-2xl tracking-wider text-white glitch-text" data-text="SUPERTECH">SUPERTECH</span>
+                        <span class="font-display font-bold text-xl sm:text-2xl text-cyber-cyan">PC</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8 font-mono text-sm">
+                    <a href="#servicios" class="text-slate-300 hover:text-cyber-cyan transition-colors flex items-center gap-1.5">
+                        <span class="text-cyber-cyan/60">01.</span> Servicios
+                    </a>
+                    <a href="#service-remoto" class="text-slate-300 hover:text-cyber-cyan transition-colors flex items-center gap-1.5">
+                        <span class="text-cyber-cyan/60">02.</span> Service Remoto
+                    </a>
+                    <a href="#galeria" class="text-slate-300 hover:text-cyber-cyan transition-colors flex items-center gap-1.5">
+                        <span class="text-cyber-cyan/60">03.</span> Proyectos e Insumos
+                    </a>
+                    <a href="#faq" class="text-slate-300 hover:text-cyber-cyan transition-colors flex items-center gap-1.5">
+                        <span class="text-cyber-cyan/60">04.</span> FAQ
+                    </a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan text-cyber-cyan font-mono text-xs font-bold hover:bg-cyber-cyan hover:text-cyber-bg transition-all shadow-[0_0_15px_rgba(0,243,255,0.2)]">
+                        <span class="w-2 h-2 rounded-full bg-cyber-green animate-ping"></span>
+                        DIAGNÓSTICO
+                    </a>
+                    <button type="button" id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-cyber-cyan hover:bg-slate-800/50 focus:outline-none" aria-label="Abrir menú">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-slate-800 px-4 pt-2 pb-5 space-y-2 font-mono text-sm">
+            <a href="#servicios" class="block py-2.5 px-3 rounded-lg text-slate-300 hover:bg-slate-800/60 hover:text-cyber-cyan">01. Servicios Técnicos</a>
+            <a href="#service-remoto" class="block py-2.5 px-3 rounded-lg text-slate-300 hover:bg-slate-800/60 hover:text-cyber-cyan">02. Service Remoto</a>
+            <a href="#galeria" class="block py-2.5 px-3 rounded-lg text-slate-300 hover:bg-slate-800/60 hover:text-cyber-cyan">03. Proyectos e Insumos</a>
+            <a href="#faq" class="block py-2.5 px-3 rounded-lg text-slate-300 hover:bg-slate-800/60 hover:text-cyber-cyan">04. Preguntas Frecuentes</a>
+            <a href="#contacto" class="block py-2.5 px-3 rounded-lg bg-cyber-cyan text-cyber-bg font-bold text-center mt-2">SOLICITAR SOPORTE</a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="relative z-10 pt-24 sm:pt-32">
+
+        <!-- 4. SECCIÓN HERO -->
+        <section id="inicio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyber-green/40 font-mono text-xs text-cyber-green shadow-[0_0_15px_rgba(0,255,102,0.15)]">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-green opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyber-green"></span>
+                        </span>
+                        LUN A VIE: 10:00 - 15:00 / 15:00 - 18:00 HS // READY
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-tight text-white">
+                        POTENCIA EXTREMA E <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-blue-400 to-cyber-purple">
+                            INGENIERÍA EN PC
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        En <strong class="text-white">SuperTech PC</strong> llevamos tu equipo al máximo rendimiento. Especialistas en diagnóstico electrónico, mantenimiento térmico profesional, armado de setups gamer/workstation a medida, soporte técnico remoto y venta de hardware seleccionado.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#service-remoto" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-cyber-cyan to-blue-500 text-cyber-bg font-display font-bold text-sm sm:text-base tracking-wide hover:shadow-[0_0_25px_rgba(0,243,255,0.6)] transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-desktop"></i>
+                            SOLICITAR SERVICE REMOTO
+                        </a>
+                        <a href="#servicios" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl glass-panel border border-slate-700 hover:border-cyber-purple text-white font-display font-bold text-sm sm:text-base tracking-wide hover:shadow-[0_0_20px_rgba(157,0,255,0.3)] transition-all">
+                            <i class="fa-solid fa-screwdriver-wrench text-cyber-purple"></i>
+                            REPARAR MI EQUIPO
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 font-mono">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-cyber-cyan">+850</div>
+                            <div class="text-xs text-slate-400">Equipos Optimizados</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-cyber-purple">24/48h</div>
+                            <div class="text-xs text-slate-400">Diagnóstico Express</div>
+                        </div>
+                        <div>
+    <div class="text-2xl sm:text-3xl font-bold text-cyber-green">AnyDesk</div>
+    <div class="text-xs text-slate-400">Soporte Remoto</div>
+</div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta Visual Estilo Componente Hardware con Brillo RGB -->
+                <div class="lg:col-span-5">
+                    <div class="rgb-border-box p-1 animate-float">
+                        <div class="bg-[#0a0e19] rounded-[14px] p-5 sm:p-6 relative overflow-hidden">
+                            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-4 pb-3 border-b border-slate-800">
+                                <span class="flex items-center gap-2">
+                                    <i class="fa-solid fa-microchip text-cyber-cyan"></i>
+                                    SUPERTECH_RIG_MONITOR.EXE
+                                </span>
+                                <span class="px-2 py-0.5 rounded bg-cyber-cyan/10 text-cyber-cyan">RGB SYNC: ON</span>
+                            </div>
+
+                            <!-- IMAGEN PRINCIPAL HERO -->
+                            <div class="relative rounded-xl overflow-hidden group aspect-[4/3] bg-slate-900 border border-slate-800">
+                                <img src="img/banner-hero.jpg" onerror="this.src='https://placehold.co/800x600/0d121f/00f3ff?text=SuperTech+PC+Build'" alt="PC Custom con Refrigeración Líquida SuperTech PC" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#06080f] via-transparent to-transparent"></div>
+                                
+                                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-xs">
+                                    <div class="glass-panel px-3 py-1.5 rounded-lg">
+                                        <span class="text-slate-400">TEMP GPU:</span>
+                                        <span class="text-cyber-green font-bold" id="live-temp">42°C</span>
+                                    </div>
+                                    <div class="glass-panel px-3 py-1.5 rounded-lg">
+                                        <span class="text-slate-400">FPS:</span>
+                                        <span class="text-cyber-cyan font-bold">240+</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 space-y-3 font-mono text-xs">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-300">FLUJO DE AIRE &amp; REFRIGERACIÓN</span>
+                                        <span class="text-cyber-cyan">98%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-cyber-cyan to-blue-500 w-[98%]"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-300">GESTIÓN DE CABLES (CABLE MANAGEMENT)</span>
+                                        <span class="text-cyber-purple">100%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-cyber-purple to-pink-500 w-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. SERVICIOS PRINCIPALES -->
+        <section id="servicios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="font-mono text-xs sm:text-sm text-cyber-cyan uppercase tracking-widest">// MÓDULOS OPERATIVOS</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+                    SOLUCIONES TÉCNICAS <span class="text-cyber-purple">DE PRECISIÓN</span>
+                </h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Tratamos cada equipo con estándares de laboratorio: limpieza profunda, pruebas de estrés y componentes confiables.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-panel rounded-2xl p-7 hover:border-cyber-cyan/60 transition-all group hover:-translate-y-1.5">
+                    <div class="w-14 h-14 rounded-xl bg-cyber-cyan/10 border border-cyber-cyan/30 flex items-center justify-center text-cyber-cyan text-2xl mb-6 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] transition-all">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Reparación de PC y Notebooks</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                        Diagnóstico de fallas de encendido, pantallas azules, cortos en placa, cambio de pasta térmica de alta conductividad, limpieza interna y optimización de sistema operativo.
+                    </p>
+                    <ul class="space-y-2 text-xs font-mono text-slate-300 border-t border-slate-800/80 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyber-green"></i> Mantenimiento térmico y cooler</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyber-green"></i> Instalación limpia de OS y drivers</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyber-green"></i> Recuperación y respaldo de datos</li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-7 hover:border-cyber-purple/60 transition-all group hover:-translate-y-1.5">
+                    <div class="w-14 h-14 rounded-xl bg-cyber-purple/10 border border-cyber-purple/30 flex items-center justify-center text-cyber-purple text-2xl mb-6 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(157,0,255,0.3)] transition-all">
+                        <i class="fa-solid fa-computer"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Armado a Medida</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                        Configuraciones equilibradas según tu presupuesto y uso real: gaming competitivo, edición de video, diseño 3D, arquitectura o estación de trabajo de oficina.
+                    </p>
+                    <ul class="space-y-2 text-xs font-mono text-slate-300 border-t border-slate-800/80 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyber-purple"></i> Selección sin cuellos de botella</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyber-purple"></i> Cable management prolijo</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyber-purple"></i> Test de estabilidad y temperaturas</li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-7 hover:border-cyber-green/60 transition-all group hover:-translate-y-1.5">
+                    <div class="w-14 h-14 rounded-xl bg-cyber-green/10 border border-cyber-green/30 flex items-center justify-center text-cyber-green text-2xl mb-6 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(0,255,102,0.3)] transition-all">
+                        <i class="fa-solid fa-sd-card"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Insumos y Upgrades</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                        Memorias RAM, discos SSD NVMe y SATA, fuentes certificadas, coolers, pastas térmicas, cables y periféricos seleccionados para extender la vida útil de tu equipo.
+                    </p>
+                    <ul class="space-y-2 text-xs font-mono text-slate-300 border-t border-slate-800/80 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyber-cyan"></i> Asesoramiento de compatibilidad</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyber-cyan"></i> Insumos testeados y garantizados</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyber-cyan"></i> Instalación y migración incluida</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SECCIÓN SERVICE REMOTO (ANYDESK) -->
+        <section id="service-remoto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 border border-cyber-cyan/30 shadow-[0_0_50px_rgba(0,243,255,0.07)]">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="font-mono text-xs text-cyber-green uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyber-green animate-ping"></span>
+                            // ASISTENCIA TÉCNICA A DISTANCIA
+                        </span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-2">
+                            SERVICE <span class="text-cyber-cyan">REMOTO</span> EN TIEMPO REAL
+                        </h2>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm font-mono mt-3 md:mt-0">
+                        Conexión encriptada vía AnyDesk · Lun a Vie 10 a 15 y 15 a 18 hs.
+                    </p>
+                </div>
+
+                <!-- 3 Pasos -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyber-cyan/15 border border-cyber-cyan/40 flex items-center justify-center font-display font-bold text-cyber-cyan shrink-0">
+                            01
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-white">CONTACTO Y DIAGNÓSTICO</h3>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Seleccionás el problema de tu PC y coordinamos la sesión al instante por WhatsApp.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyber-purple/15 border border-cyber-purple/40 flex items-center justify-center font-display font-bold text-cyber-purple shrink-0">
+                            02
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-white">CONEXIÓN SEGURA ANYDESK</h3>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Nos pasás tu código temporal de 9 dígitos. Vos ves todo en pantalla en tiempo real.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyber-green/15 border border-cyber-green/40 flex items-center justify-center font-display font-bold text-cyber-green shrink-0">
+                            03
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-white">SOLUCIÓN EN VIVO</h3>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Optimizamos, reparamos o configuramos tu sistema sin que tengas que moverte de tu casa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                    <!-- Selector de 4 opciones -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <label class="block font-display text-sm font-bold text-white mb-3">
+                                <span class="text-cyber-cyan font-mono mr-2">[PASO 1]</span> SELECCIONÁ QUÉ NECESITÁS RESOLVER HOY
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="remote-options">
+                                <button type="button" data-remote="optimizacion" class="remote-btn active p-4 rounded-xl border border-cyber-cyan bg-cyber-cyan/15 text-left transition-all cursor-pointer">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <i class="fa-solid fa-gauge-high text-cyber-cyan text-lg"></i>
+                                        <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyber-cyan/20 text-cyber-cyan">POPULAR</span>
+                                    </div>
+                                    <div class="font-bold text-white text-sm">Optimización &amp; Velocidad</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">PC lenta, inicio pesado, limpieza de procesos</div>
+                                </button>
+
+                                <button type="button" data-remote="malware" class="remote-btn p-4 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-600 text-left transition-all cursor-pointer">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <i class="fa-solid fa-shield-virus text-cyber-pink text-lg"></i>
+                                        <span class="font-mono text-[10px] text-slate-400">SEGURIDAD</span>
+                                    </div>
+                                    <div class="font-bold text-white text-sm">Limpieza de Virus / Malware</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Publicidad invasiva, troyanos y análisis profundo</div>
+                                </button>
+
+                                <button type="button" data-remote="drivers" class="remote-btn p-4 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-600 text-left transition-all cursor-pointer">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <i class="fa-solid fa-microchip text-cyber-purple text-lg"></i>
+                                        <span class="font-mono text-[10px] text-slate-400">SISTEMA</span>
+                                    </div>
+                                    <div class="font-bold text-white text-sm">Drivers &amp; Software</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Instalación de programas, Office, GPU e impresoras</div>
+                                </button>
+
+                                <button type="button" data-remote="asesoramiento" class="remote-btn p-4 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-600 text-left transition-all cursor-pointer">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <i class="fa-solid fa-headset text-cyber-green text-lg"></i>
+                                        <span class="font-mono text-[10px] text-slate-400">CONSULTORÍA</span>
+                                    </div>
+                                    <div class="font-bold text-white text-sm">Diagnóstico &amp; Asesoramiento</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Revisión de temperaturas, errores y upgrades</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+                            <label for="anydesk-id" class="block font-mono text-xs text-slate-300 mb-2">
+                                <i class="fa-solid fa-key text-cyber-cyan mr-1.5"></i>
+                                ¿YA TENÉS ANYDESK ABIERTO? INGRESÁ TU ID (OPCIONAL):
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <input type="text" id="anydesk-id" placeholder="Ej: 123 456 789" class="flex-1 px-4 py-2.5 rounded-lg bg-[#06080f] border border-slate-700 font-mono text-sm text-cyber-cyan focus:outline-none focus:border-cyber-cyan">
+                                <a href="https://anydesk.com/es/downloads" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg border border-slate-700 hover:border-cyber-cyan text-slate-300 hover:text-white font-mono text-xs flex items-center justify-center gap-2 transition-colors">
+                                    <i class="fa-solid fa-download text-cyber-cyan"></i>
+                                    Descargar AnyDesk
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Derecho: Protocolo de Sesión -->
+                    <div class="lg:col-span-5">
+                        <div class="rgb-border-box p-[1px] h-full">
+                            <div class="bg-[#080c17] rounded-2xl p-6 sm:p-7 h-full flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+                                        <span class="font-display font-bold text-white text-base">PROTOCOLO DE SESIÓN</span>
+                                        <span class="font-mono text-xs px-2 py-1 rounded bg-cyber-green/10 text-cyber-green" id="remote-code">REM-OPT</span>
+                                    </div>
+
+                                    <div id="remote-summary-list" class="space-y-2.5 text-xs font-mono text-slate-300 mb-6"></div>
+                                </div>
+
+                                <div class="border-t border-slate-800 pt-5">
+                                    <div class="flex items-baseline justify-between mb-4">
+                                        <span class="text-xs font-mono text-slate-400">MODALIDAD</span>
+                                        <span class="font-display font-bold text-lg sm:text-xl text-cyber-cyan">ANYDESK LIVE</span>
+                                    </div>
+
+                                    <button type="button" onclick="sendRemoteToWhatsApp()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyber-green to-emerald-400 text-cyber-bg font-display font-bold text-sm hover:shadow-[0_0_25px_rgba(0,255,102,0.5)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                                        COORDINAR POR WHATSAPP
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. GALERÍA DE PROYECTOS E INSUMOS -->
+        <section id="galeria" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
+                <div>
+                    <span class="font-mono text-xs sm:text-sm text-cyber-purple uppercase tracking-widest">// VITRINA TÉCNICA</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+                        PROYECTOS E <span class="text-cyber-cyan">INSUMOS</span>
+                    </h2>
+                </div>
+                
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- TARJETA GALERÍA 1 -->
+                <div class="group relative rounded-2xl overflow-hidden glass-panel border border-slate-800 aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/0d121f/00f3ff?text=Hardware+y+Procesadores'" alt="Procesadores y hardware" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/40 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="font-mono text-[11px] text-cyber-cyan">HARDWARE</span>
+                        <h3 class="font-display font-bold text-white text-lg">Procesadores y Motherboards</h3>
+                    </div>
+                </div>
+
+                <!-- TARJETA GALERÍA 2 -->
+                <div class="group relative rounded-2xl overflow-hidden glass-panel border border-slate-800 aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/0d121f/9d00ff?text=Memorias+RAM+y+Almacenamiento'" alt="Memorias RAM y SSD" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/40 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="font-mono text-[11px] text-cyber-purple">INSUMOS</span>
+                        <h3 class="font-display font-bold text-white text-lg">RAM DDR4/DDR5 y SSD NVMe</h3>
+                    </div>
+                </div>
+
+                <!-- TARJETA GALERÍA 3 -->
+                <div class="group relative rounded-2xl overflow-hidden glass-panel border border-slate-800 aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/0d121f/00ff66?text=Microsoldadura+y+Diagnostico'" alt="Diagnóstico electrónico" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/40 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="font-mono text-[11px] text-cyber-green">LABORATORIO</span>
+                        <h3 class="font-display font-bold text-white text-lg">Diagnóstico y Service</h3>
+                    </div>
+                </div>
+
+                <!-- TARJETA GALERÍA 4 -->
+                <div class="group relative rounded-2xl overflow-hidden glass-panel border border-slate-800 aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/0d121f/00f3ff?text=Notebooks+y+Portatiles'" alt="Notebooks" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/40 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="font-mono text-[11px] text-cyber-cyan">PORTÁTILES</span>
+                        <h3 class="font-display font-bold text-white text-lg">Notebooks y Ultrabooks</h3>
+                    </div>
+                </div>
+
+                <!-- TARJETA GALERÍA 5 -->
+                <div class="group relative rounded-2xl overflow-hidden glass-panel border border-slate-800 aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/0d121f/9d00ff?text=Refrigeracion+y+Cooling'" alt="Refrigeración" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/40 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="font-mono text-[11px] text-cyber-purple">THERMALS</span>
+                        <h3 class="font-display font-bold text-white text-lg">Coolers y Pastas Térmicas</h3>
+                    </div>
+                </div>
+
+                <!-- TARJETA GALERÍA 6 -->
+                <div class="group relative rounded-2xl overflow-hidden glass-panel border border-slate-800 aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x600/0d121f/00ff66?text=Setups+Gamer+y+Workstation'" alt="Setups" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/40 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <span class="font-mono text-[11px] text-cyber-green">CUSTOM BUILDS</span>
+                        <h3 class="font-display font-bold text-white text-lg">Setups a Medida</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. PREGUNTAS FRECUENTES (FAQ) -->
+        <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="text-center mb-12">
+                <span class="font-mono text-xs sm:text-sm text-cyber-cyan uppercase tracking-widest">// BASE DE CONOCIMIENTO</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">PREGUNTAS <span class="text-cyber-purple">FRECUENTES</span></h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-panel rounded-xl border border-slate-800 overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-white hover:text-cyber-cyan transition-colors cursor-pointer">
+                        <span>¿Cada cuánto conviene hacer mantenimiento y cambio de pasta térmica?</span>
+                        <i class="fa-solid fa-chevron-down text-cyber-cyan text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-400 border-t border-slate-800/60 pt-3">
+                        Se recomienda cada <strong class="text-slate-200">6 a 12 meses</strong> según el uso y el ambiente (mascotas, polvo, humedad o sesiones intensivas de juego/render). Previene thermal throttling y apagados bruscos.
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-xl border border-slate-800 overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-white hover:text-cyber-cyan transition-colors cursor-pointer">
+                        <span>¿Cómo funciona el Service Remoto?</span>
+                        <i class="fa-solid fa-chevron-down text-cyber-cyan text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-400 border-t border-slate-800/60 pt-3">
+                        Coordinamos por WhatsApp, abrís AnyDesk en tu equipo y nos compartís tu ID temporal. Podés observar en vivo cada paso que realizamos y cerrar la sesión cuando quieras.
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-xl border border-slate-800 overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-white hover:text-cyber-cyan transition-colors cursor-pointer">
+                        <span>¿En qué días y horarios atienden?</span>
+                        <i class="fa-solid fa-chevron-down text-cyber-cyan text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-400 border-t border-slate-800/60 pt-3">
+                        Atendemos de <strong class="text-slate-200">Lunes a Viernes de 10:00 a 15:00 y de 15:00 a 18:00 hs</strong>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. SECCIÓN CONTACTO -->
+        <section id="contacto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="font-mono text-xs text-cyber-cyan uppercase tracking-widest">// CANAL DIRECTO</span>
+                        <h2 class="font-display font-bold text-3xl text-white mt-2">HABLEMOS DE <span class="text-cyber-cyan">TU PC</span></h2>
+                        <p class="text-slate-400 text-sm mt-3">
+                            Contanos qué falla presenta tu equipo, qué insumo buscás o si necesitás asistencia remota.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 font-mono text-sm">
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <i class="fa-solid fa-clock text-cyber-cyan w-5"></i>
+                            <span>Lun a Vie: 10:00 - 15:00 / 15:00 - 18:00 hs</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <i class="fa-brands fa-whatsapp text-cyber-green w-5"></i>
+                            <a href="https://wa.me/5492235308775" target="_blank" rel="noopener noreferrer" class="hover:text-cyber-green transition-colors">223 530 8775</a>
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <i class="fa-solid fa-envelope text-cyber-purple w-5"></i>
+                            <a href="mailto:supertech_pc@hotmail.com" class="hover:text-cyber-cyan transition-colors">supertech_pc@hotmail.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-mono text-xs text-slate-400 mb-1.5">NOMBRE</label>
+                                <input type="text" id="contact-name" required placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyber-cyan">
+                            </div>
+                            <div>
+                                <label class="block font-mono text-xs text-slate-400 mb-1.5">TIPO DE CONSULTA</label>
+                                <select id="contact-type" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyber-cyan">
+                                    <option value="Reparación / Mantenimiento">Reparación / Mantenimiento</option>
+                                    <option value="Service Remoto">Service Remoto</option>
+                                    <option value="Armado a Medida">Armado a Medida</option>
+                                    <option value="Insumos / Hardware">Insumos / Hardware</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-xs text-slate-400 mb-1.5">DETALLE DEL EQUIPO O CONSULTA</label>
+                            <textarea id="contact-message" rows="4" required placeholder="Ej: Se apaga jugando, busco un SSD NVMe de 1TB o necesito soporte remoto..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm focus:outline-none focus:border-cyber-cyan"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white font-display font-bold text-sm tracking-wider hover:shadow-[0_0_25px_rgba(0,243,255,0.4)] transition-all cursor-pointer">
+                            ENVIAR CONSULTA DIRECTA
+                        </button>
+
+                        <p class="text-xs font-mono text-slate-400">
+                            Se enviará a: <a href="mailto:supertech_pc@hotmail.com" class="text-cyber-cyan hover:underline">supertech_pc@hotmail.com</a>
+                        </p>
+
+                        <div id="form-feedback" class="hidden p-4 rounded-xl bg-cyber-green/10 border border-cyber-green/40 text-cyber-green font-mono text-xs"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-[#04060c] pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800/60">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <i class="fa-solid fa-microchip text-cyber-cyan text-xl"></i>
+                        <span class="font-display font-black text-xl text-white">SUPERTECH <span class="text-cyber-cyan">PC</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Reparación de PC, armado a medida, service remoto e insumos seleccionados con enfoque técnico y transparente.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">Navegación</h4>
+                    <ul class="space-y-2 text-sm font-mono text-slate-400">
+                        <li><a href="#servicios" class="hover:text-cyber-cyan transition-colors">Servicios</a></li>
+                        <li><a href="#service-remoto" class="hover:text-cyber-cyan transition-colors">Service Remoto</a></li>
+                        <li><a href="#galeria" class="hover:text-cyber-cyan transition-colors">Proyectos e Insumos</a></li>
+                        <li><a href="#contacto" class="hover:text-cyber-cyan transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">Conectá con Nosotros</h4>
+                    <div class="flex items-center gap-3 mb-4">
+                        <a href="https://www.instagram.com/supertech_pc/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan transition-all">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@sergepsb" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan transition-all">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                    <p class="text-xs font-mono text-slate-400">
+                        WhatsApp: <a href="https://wa.me/5492235308775" target="_blank" rel="noopener noreferrer" class="text-cyber-green hover:underline">223 530 8775</a>
+                    </p>
+                    <p class="text-xs font-mono text-slate-400 mt-1">
+                        Correo: <a href="mailto:supertech_pc@hotmail.com" class="text-cyber-cyan hover:underline">supertech_pc@hotmail.com</a>
+                    </p>
+                    <p class="text-xs font-mono text-slate-500 mt-2">
+                        Lun a Vie: 10:00 - 15:00 / 15:00 - 18:00 hs
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-slate-500 gap-4">
+                <p>&copy; <span id="year"></span> SuperTech PC. Todos los derechos reservados.</p>
+                <p>SYSTEM STATUS: <span class="text-cyber-green">ONLINE // 60 FPS</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a 
+        href="https://wa.me/5492235308775?text=Hola%20SuperTech%20PC!%20Quiero%20hacer%20una%20consulta." 
+        target="_blank" 
+        rel="noopener noreferrer"
+        aria-label="Chatear por WhatsApp"
+        class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-500 to-cyber-green text-cyber-bg flex items-center justify-center text-2xl shadow-[0_0_25px_rgba(0,255,102,0.5)] hover:scale-110 transition-transform"
+    >
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS INTERACTIVOS -->
+    <script>
+        const WHATSAPP_NUMBER = "5492235308775";
+        const CONTACT_EMAIL = "supertech_pc@hotmail.com";
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 1. Arranque BIOS / POST
+        const biosLines = [
+            "SUPERTECH-PC UEFI BIOS Date 12/17/2026 11:34:00 Ver 4.20.26",
+            "Detecting CPU... Multi-Core Processor @ Boost Clock [OK]",
+            "Checking Memory Modules... Dual/Quad Channel DDRX @ XMP/EXPO Profile [OK]",
+            "Initializing NVMe PCIe Gen4/Gen5 Storage Controller... [OK]",
+            "Loading Thermal & Diagnostic Telemetry Module... [READY]",
+            "Booting SuperTech PC Interactive Interface..."
+        ];
+
+        const biosLogsEl = document.getElementById('bios-logs');
+        const biosScreenEl = document.getElementById('bios-screen');
+        let lineIndex = 0;
+
+        function typeBiosLine() {
+            if (lineIndex < biosLines.length) {
+                const p = document.createElement('p');
+                p.textContent = "> " + biosLines[lineIndex];
+                if (biosLines[lineIndex].includes("[OK]") || biosLines[lineIndex].includes("[READY]")) {
+                    p.innerHTML = p.innerHTML.replace(/\[(OK|READY)\]/g, '<span class="text-cyber-green font-bold">[$1]</span>');
+                }
+                biosLogsEl.appendChild(p);
+                lineIndex++;
+                setTimeout(typeBiosLine, 220);
+            } else {
+                setTimeout(skipBios, 450);
+            }
+        }
+
+        function skipBios() {
+            if (!biosScreenEl) return;
+            biosScreenEl.style.opacity = '0';
+            setTimeout(() => {
+                biosScreenEl.style.display = 'none';
+            }, 450);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            typeBiosLine();
+            updateRemoteUI();
+        });
+
+        // 2. Canvas Interactivo PCB
+        const canvas = document.getElementById('pcb-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, traces = [], pulses = [];
+        const mouse = { x: null, y: null };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initPCB();
+        }
+
+        function initPCB() {
+            traces = [];
+            pulses = [];
+            const gridSize = 80;
+            const cols = Math.ceil(width / gridSize);
+            const rows = Math.ceil(height / gridSize);
+            const count = Math.min(28, Math.floor((cols * rows) / 14));
+
+            for (let i = 0; i < count; i++) {
+                let cx = Math.floor(Math.random() * cols) * gridSize;
+                let cy = Math.floor(Math.random() * rows) * gridSize;
+                const points = [{ x: cx, y: cy }];
+                const segments = 3 + Math.floor(Math.random() * 4);
+
+                for (let s = 0; s < segments; s++) {
+                    const dir = Math.floor(Math.random() * 4);
+                    const len = (1 + Math.floor(Math.random() * 2)) * gridSize;
+                    if (dir === 0) cx += len;
+                    else if (dir === 1) cx -= len;
+                    else if (dir === 2) cy += len;
+                    else cy -= len;
+                    points.push({ x: cx, y: cy });
+                }
+
+                traces.push({
+                    points,
+                    color: i % 2 === 0 ? 'rgba(0, 243, 255, 0.12)' : 'rgba(157, 0, 255, 0.12)',
+                    glowColor: i % 2 === 0 ? '#00f3ff' : '#9d00ff'
+                });
+
+                pulses.push({
+                    traceIndex: i,
+                    progress: Math.random(),
+                    speed: 0.003 + Math.random() * 0.004,
+                    color: i % 2 === 0 ? '#00f3ff' : '#00ff66'
+                });
+            }
+        }
+
+        function getPointAlongTrace(points, t) {
+            const totalSegments = points.length - 1;
+            const scaled = t * totalSegments;
+            const idx = Math.min(Math.floor(scaled), totalSegments - 1);
+            const localT = scaled - idx;
+            const p1 = points[idx];
+            const p2 = points[idx + 1];
+            return {
+                x: p1.x + (p2.x - p1.x) * localT,
+                y: p1.y + (p2.y - p1.y) * localT
+            };
+        }
+
+        function drawPCB() {
+            ctx.clearRect(0, 0, width, height);
+
+            traces.forEach((trace) => {
+                let nearMouse = false;
+                if (mouse.x !== null && mouse.y !== null) {
+                    for (const pt of trace.points) {
+                        const dist = Math.hypot(pt.x - mouse.x, pt.y - mouse.y);
+                        if (dist < 140) {
+                            nearMouse = true;
+                            break;
+                        }
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.moveTo(trace.points[0].x, trace.points[0].y);
+                for (let i = 1; i < trace.points.length; i++) {
+                    ctx.lineTo(trace.points[i].x, trace.points[i].y);
+                }
+                ctx.strokeStyle = nearMouse ? trace.glowColor : trace.color;
+                ctx.lineWidth = nearMouse ? 2 : 1.2;
+                ctx.stroke();
+
+                trace.points.forEach((pt, idx) => {
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, idx === 0 || idx === trace.points.length - 1 ? 3.5 : 2, 0, Math.PI * 2);
+                    ctx.fillStyle = nearMouse ? trace.glowColor : trace.color;
+                    ctx.fill();
+                });
+            });
+
+            pulses.forEach((pulse) => {
+                pulse.progress += pulse.speed;
+                if (pulse.progress > 1) pulse.progress = 0;
+
+                const trace = traces[pulse.traceIndex];
+                if (!trace) return;
+                const pos = getPointAlongTrace(trace.points, pulse.progress);
+
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = pulse.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = pulse.color;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            });
+
+            requestAnimationFrame(drawPCB);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        drawPCB();
+
+        // 3. Barra de progreso de scroll y menú móvil
+        const scrollProgressEl = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            scrollProgressEl.style.width = `${progress}%`;
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 4. Telemetría en vivo
+        const liveTempEl = document.getElementById('live-temp');
+        setInterval(() => {
+            if (liveTempEl) {
+                const temp = 39 + Math.floor(Math.random() * 6);
+                liveTempEl.textContent = `${temp}°C`;
+            }
+        }, 2500);
+
+        // 5. Selector Interactivo de Service Remoto
+        const remoteProfiles = {
+            optimizacion: {
+                code: "REM-OPT",
+                label: "Optimización & Velocidad",
+                items: [
+                    "• Limpieza de archivos temporales y caché",
+                    "• Ajuste de inicio y servicios en segundo plano",
+                    "• Verificación de consumo de RAM y disco"
+                ]
+            },
+            malware: {
+                code: "REM-SEC",
+                label: "Limpieza de Virus / Malware",
+                items: [
+                    "• Escaneo profundo de amenazas y adware",
+                    "• Revisión de extensiones y procesos sospechosos",
+                    "• Recomendaciones de seguridad preventiva"
+                ]
+            },
+            drivers: {
+                code: "REM-DRV",
+                label: "Drivers & Software",
+                items: [
+                    "• Instalación o reinstalación limpia de controladores",
+                    "• Configuración de software esencial e impresoras",
+                    "• Chequeo de actualizaciones del sistema"
+                ]
+            },
+            asesoramiento: {
+                code: "REM-DIA",
+                label: "Diagnóstico & Asesoramiento",
+                items: [
+                    "• Lectura de temperaturas y estado de componentes",
+                    "• Detección de fallas de software o rendimiento",
+                    "• Guía para upgrades o reparación física"
+                ]
+            }
+        };
+
+        let selectedRemoteKey = 'optimizacion';
+        const remoteBtns = document.querySelectorAll('.remote-btn');
+        const remoteCodeEl = document.getElementById('remote-code');
+        const remoteSummaryListEl = document.getElementById('remote-summary-list');
+
+        remoteBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                remoteBtns.forEach(b => {
+                    b.classList.remove('active', 'border-cyber-cyan', 'bg-cyber-cyan/15');
+                    b.classList.add('border-slate-800', 'bg-slate-900/60');
+                });
+                btn.classList.add('active', 'border-cyber-cyan', 'bg-cyber-cyan/15');
+                btn.classList.remove('border-slate-800', 'bg-slate-900/60');
+                selectedRemoteKey = btn.dataset.remote;
+                updateRemoteUI();
+            });
+        });
+
+        function updateRemoteUI() {
+            const profile = remoteProfiles[selectedRemoteKey];
+            remoteCodeEl.textContent = profile.code;
+            remoteSummaryListEl.innerHTML = profile.items.map(item => `<div>${item}</div>`).join('');
+        }
+
+        function sendRemoteToWhatsApp() {
+            const profile = remoteProfiles[selectedRemoteKey];
+            const anydeskId = document.getElementById('anydesk-id').value.trim();
+            const text =
+                `Hola SuperTech PC! Quiero coordinar una sesión de *Service Remoto*.\n` +
+                `• Tipo: ${profile.label} (${profile.code})\n` +
+                (anydeskId ? `• ID AnyDesk: ${anydeskId}\n` : `• ID AnyDesk: A coordinar en sesión\n`) +
+                `• Horario: Lun a Vie 10 a 15 y 15 a 18 hs`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // 6. Acordeón FAQ
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // 7. Formulario de Contacto (mailto:)
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const type = document.getElementById('contact-type').value;
+            const message = document.getElementById('contact-message').value.trim();
+
+            const subject = `Consulta SuperTech PC - ${type} (${name})`;
+            const body =
+                `Nombre: ${name}\n` +
+                `Tipo de consulta: ${type}\n` +
+                `Detalle:\n${message}`;
+
+            window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            formFeedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> Se abrió tu cliente de correo para enviar la consulta a <strong>${CONTACT_EMAIL}</strong>.`;
+            formFeedback.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
